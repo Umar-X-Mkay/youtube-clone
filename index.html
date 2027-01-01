@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>YouTube Clone — by UM4R F4ROOQ</title>
+<meta name="description" content="A faithful, fully working YouTube clone built with HTML, CSS and JavaScript by UM4R F4ROOQ. Unofficial learning/portfolio project, not affiliated with YouTube or Google.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 20'%3E%3Crect width='28' height='20' rx='5' fill='%23ff0033'/%3E%3Cpath d='M11 5.5v9l8-4.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0f0f0f;--bg2:#161616;--surface:#212121;--surface2:#2a2a2a;--chip:#272727;--chip-hover:#3d3d3d;
+  --text:#f1f1f1;--text2:#aaa;--border:#303030;--red:#ff0033;--red2:#ff4d6d;--blue:#3ea6ff;
+  --header-h:56px;--sidebar-w:240px;--sidebar-mini:72px;--radius:12px;
+  --shadow:0 8px 32px rgba(0,0,0,.55);
+}
+html[data-theme="light"]{
+  --bg:#fff;--bg2:#f9f9f9;--surface:#f2f2f2;--surface2:#e5e5e5;--chip:#f2f2f2;--chip-hover:#e0e0e0;
+  --text:#0f0f0f;--text2:#606060;--border:#e5e5e5;--shadow:0 8px 32px rgba(0,0,0,.18);
+}
+html{scrollbar-color:#4d4d4d transparent}
+body{font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block}
+::-webkit-scrollbar{width:10px;height:8px}::-webkit-scrollbar-thumb{background:#4d4d4d;border-radius:6px}::-webkit-scrollbar-track{background:transparent}
+html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c4c4c4}
+.icon{width:22px;height:22px;flex:none}
+.icon svg{width:100%;height:100%}
+
+/* ---------- Header ---------- */
+header{position:fixed;inset:0 0 auto 0;height:var(--header-h);display:flex;align-items:center;gap:14px;padding:0 16px;background:var(--bg);z-index:200}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;transition:background .15s}
+.icon-btn:hover{background:var(--surface)}
+.logo{display:flex;align-items:center;gap:5px;flex:none;padding:6px 2px}
+.logo-mark{width:30px;height:21px;background:var(--red);border-radius:6px;display:grid;place-items:center}
+.logo-mark svg{width:13px;height:13px}
+.logo-text{font-size:19px;font-weight:900;letter-spacing:-1.2px}
+.logo sup{font-size:10px;color:var(--text2);font-weight:400;letter-spacing:0;margin-left:1px;align-self:flex-start;margin-top:2px}
+.search-wrap{flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-width:0}
+.search-box{display:flex;flex:1;max-width:640px;position:relative}
+.search-box input{flex:1;min-width:0;height:40px;background:var(--bg2);border:1px solid var(--border);border-right:none;border-radius:40px 0 0 40px;padding:0 18px;font-size:16px;color:var(--text);outline:none}
+.search-box input:focus{border-color:#1c62b9}
+.search-box input::placeholder{color:var(--text2)}
+.search-btn{width:64px;height:40px;background:var(--surface);border:1px solid var(--border);border-radius:0 40px 40px 0;display:grid;place-items:center}
+.search-btn:hover{background:var(--surface2)}
+.mic-btn{width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center;flex:none}
+.mic-btn:hover{background:var(--surface2)}
+.mic-btn.listening{background:var(--red);color:#fff;animation:pulse 1.1s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.suggest{position:absolute;top:46px;left:0;right:64px;background:var(--surface);border-radius:14px;box-shadow:var(--shadow);padding:10px 0;z-index:300;overflow:hidden}
+.suggest button{display:flex;align-items:center;gap:14px;width:100%;padding:8px 18px;font-size:15px;font-weight:500;text-align:left}
+.suggest button:hover{background:var(--surface2)}
+.suggest .icon{width:18px;height:18px;color:var(--text2)}
+.header-actions{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.create-btn{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:40px;background:var(--surface);font-size:14px;font-weight:500}
+.create-btn:hover{background:var(--surface2)}
+.create-btn .icon{width:20px;height:20px}
+.bell-wrap{position:relative}
+.badge{position:absolute;top:2px;right:0;background:#c00;color:#fff;font-size:11px;font-weight:500;min-width:18px;height:18px;border-radius:10px;display:grid;place-items:center;padding:0 4px;border:2px solid var(--bg)}
+.avatar-btn{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#ff0033,#7b1fa2);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;flex:none;margin-left:4px}
+.mobile-search-btn{display:none}
+
+/* ---------- Layout / Sidebar ---------- */
+.layout{display:flex;padding-top:var(--header-h)}
+aside{position:fixed;top:var(--header-h);left:0;bottom:0;width:var(--sidebar-w);overflow-y:auto;overflow-x:hidden;padding:12px;background:var(--bg);z-index:150;transition:transform .22s ease}
+aside:hover::-webkit-scrollbar-thumb{background:#4d4d4d}
+aside::-webkit-scrollbar{width:8px}aside::-webkit-scrollbar-thumb{background:transparent}
+main{flex:1;min-width:0;margin-left:var(--sidebar-w);transition:margin .22s ease}
+body.mini aside{width:var(--sidebar-mini);padding:6px 4px}
+body.mini main{margin-left:var(--sidebar-mini)}
+body.mini .side-label,body.mini .side-section,body.mini .side-footer{display:none}
+body.mini .side-item{flex-direction:column;gap:6px;padding:14px 0;font-size:10px;border-radius:10px}
+.side-item{display:flex;align-items:center;gap:24px;padding:0 12px;height:40px;border-radius:10px;font-size:14px;width:100%;text-align:left;white-space:nowrap}
+.side-item:hover{background:var(--surface)}
+.side-item.active{background:var(--surface);font-weight:500}
+.side-section{border-top:1px solid var(--border);margin:12px 0;padding:12px 0 0}
+.side-section h3{font-size:16px;font-weight:500;padding:4px 12px 10px}
+.side-chan{display:flex;align-items:center;gap:24px;padding:6px 12px;border-radius:10px;font-size:14px;width:100%;text-align:left}
+.side-chan:hover{background:var(--surface)}
+.side-footer{border-top:1px solid var(--border);margin-top:12px;padding:16px 12px;font-size:12px;color:var(--text2);line-height:1.7}
+.side-footer b{color:var(--red2)}
+.scrim{display:none}
+
+/* ---------- Chips & grids ---------- */
+.chips{position:sticky;top:var(--header-h);z-index:100;background:var(--bg);display:flex;gap:12px;padding:12px 24px;overflow-x:auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:32px;padding:0 12px;border-radius:8px;background:var(--chip);font-size:14px;font-weight:500;transition:background .15s}
+.chip:hover{background:var(--chip-hover)}
+.chip.active{background:var(--text);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 16px;padding:8px 24px 48px}
+.card{cursor:pointer;min-width:0}
+.thumb{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:var(--surface)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.card:hover .thumb img{transform:scale(1.05)}
+.live-badge{position:absolute;left:8px;bottom:8px;background:#c00;color:#fff;font-size:12px;font-weight:500;padding:2px 6px;border-radius:4px;display:flex;align-items:center;gap:5px}
+.live-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+.card-meta{display:flex;gap:12px;padding-top:12px}
+.chan-avatar{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.card-title{font-size:16px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-sub{font-size:14px;color:var(--text2);margin-top:4px;line-height:1.45}
+.card-sub .chan-name:hover{color:var(--text)}
+.cat-tag{display:inline-block;margin-top:5px;font-size:12px;background:var(--chip);padding:2px 8px;border-radius:6px;color:var(--text2)}
+.section-head{display:flex;align-items:center;gap:10px;padding:20px 24px 14px}
+.section-head h2{font-size:20px;font-weight:700}
+.shorts-logo{width:24px;height:24px;color:var(--red)}
+.shorts-shelf{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:12px;overflow-x:auto;padding:0 24px 10px;scrollbar-width:none}
+.shorts-shelf::-webkit-scrollbar{display:none}
+.short-card{cursor:pointer}
+.short-thumb{border-radius:var(--radius);overflow:hidden;aspect-ratio:9/16;background:var(--surface)}
+.short-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.short-card:hover .short-thumb img{transform:scale(1.05)}
+.short-title{font-size:15px;font-weight:500;margin-top:8px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.short-sub{font-size:13px;color:var(--text2);margin-top:2px}
+.page{padding:24px;max-width:1400px;margin:0 auto}
+.page h1{font-size:28px;font-weight:700;margin-bottom:6px}
+.page .page-sub{color:var(--text2);font-size:14px;margin-bottom:24px}
+.empty{text-align:center;padding:70px 20px;color:var(--text2)}
+.empty .big{font-size:52px;margin-bottom:14px}
+.empty h3{color:var(--text);font-size:20px;margin-bottom:8px}
+.empty p{max-width:420px;margin:0 auto 20px;line-height:1.55;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 18px;border-radius:40px;background:var(--surface);font-size:14px;font-weight:500;transition:background .15s}
+.btn:hover{background:var(--surface2)}
+.btn.primary{background:var(--text);color:var(--bg)}
+.btn.red{background:var(--red);color:#fff}
+.btn.subscribed{background:var(--surface);color:var(--text)}
+.list-rows{display:flex;flex-direction:column;gap:14px}
+.row-card{display:flex;gap:16px;cursor:pointer;align-items:flex-start}
+.row-thumb{width:246px;flex:none;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;background:var(--surface);position:relative}
+.row-thumb img{width:100%;height:100%;object-fit:cover}
+.row-info{min-width:0;flex:1}
+.row-title{font-size:17px;font-weight:500;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row-sub{font-size:13px;color:var(--text2);margin-top:5px;line-height:1.5}
+.row-actions{display:flex;gap:6px;flex:none}
+</style>
+</head>
+<body>
+<style>
+/* ---------- Watch ---------- */
+.watch-wrap{display:grid;grid-template-columns:minmax(0,1fr) 402px;gap:24px;padding:24px;max-width:1750px;margin:0 auto;align-items:start}
+body.theater .watch-wrap{grid-template-columns:minmax(0,1fr);max-width:none;padding:0 0 24px}
+body.theater .watch-main{padding:0}
+body.theater .player-box{border-radius:0}
+body.theater .watch-below{padding:16px 24px 0}
+body.theater .up-next{padding:0 24px}
+.player-box{position:relative;aspect-ratio:16/9;background:#000;border-radius:var(--radius);overflow:hidden}
+.player-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch-title{font-size:20px;font-weight:700;line-height:1.35;margin:16px 0 10px}
+.watch-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chan-row{display:flex;align-items:center;gap:12px;margin-right:auto;min-width:0}
+.chan-row .chan-avatar{width:40px;height:40px;font-size:17px}
+.chan-name-lg{font-size:16px;font-weight:500;cursor:pointer;white-space:nowrap}
+.chan-sub{font-size:12px;color:var(--text2)}
+.sub-btn{height:36px;padding:0 16px;border-radius:40px;background:var(--text);color:var(--bg);font-size:14px;font-weight:500;margin-left:8px;flex:none}
+.sub-btn.on{background:var(--surface);color:var(--text)}
+.action-group{display:flex;align-items:center;background:var(--surface);border-radius:40px;overflow:hidden}
+.action-group button{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;font-size:14px;font-weight:500}
+.action-group button:hover{background:var(--surface2)}
+.action-group button.on{color:var(--blue)}
+.action-group .sep{width:1px;height:20px;background:var(--border)}
+.pill-btn{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:40px;background:var(--surface);font-size:14px;font-weight:500}
+.pill-btn:hover{background:var(--surface2)}
+.pill-btn.on{color:var(--blue)}
+.desc-box{margin-top:16px;background:var(--surface);border-radius:var(--radius);padding:14px 16px;font-size:14px;line-height:1.6;cursor:pointer}
+.desc-box:hover{background:var(--surface2)}
+.desc-box .desc-meta{font-weight:500;margin-bottom:4px}
+.desc-box a{color:var(--blue)}
+.comments{margin-top:30px}
+.comments h3{font-size:16px;font-weight:700;margin-bottom:22px}
+.comment-form{display:flex;gap:14px;margin-bottom:30px}
+.comment-form .chan-avatar{background:linear-gradient(135deg,#ff0033,#7b1fa2)}
+.comment-input-wrap{flex:1}
+.comment-input-wrap input{width:100%;background:none;border:none;border-bottom:1px solid var(--border);padding:6px 0;font-size:14px;color:var(--text);outline:none}
+.comment-input-wrap input:focus{border-bottom:2px solid var(--text)}
+.comment-form-actions{display:none;justify-content:flex-end;gap:8px;margin-top:10px}
+.comment-form.focused .comment-form-actions{display:flex}
+.comment{display:flex;gap:14px;margin-bottom:24px}
+.comment-body{flex:1;min-width:0}
+.comment-head{font-size:13px;margin-bottom:3px}
+.comment-head b{font-weight:500}
+.comment-head span{color:var(--text2);margin-left:6px}
+.comment-text{font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.comment-del{font-size:12px;color:var(--text2);margin-top:5px}
+.comment-del:hover{color:var(--red2)}
+.up-next h3{font-size:16px;font-weight:500;margin-bottom:14px}
+.up-next .row-thumb{width:168px}
+.up-next .row-title{font-size:14px}
+.up-next .list-rows{gap:10px}
+
+/* ---------- Shorts player ---------- */
+.shorts-view{height:calc(100dvh - var(--header-h));overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+.shorts-view::-webkit-scrollbar{display:none}
+.short-slide{height:calc(100dvh - var(--header-h));scroll-snap-align:start;display:flex;align-items:center;justify-content:center;gap:18px;padding:16px}
+.short-player{position:relative;height:min(100%,860px);aspect-ratio:9/16;max-width:calc(100vw - 110px);background:#000;border-radius:16px;overflow:hidden;flex:none}
+.short-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.short-player .short-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.short-overlay{position:absolute;left:0;right:0;bottom:0;padding:44px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;pointer-events:none;z-index:2}
+.short-overlay .s-chan{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;margin-bottom:8px}
+.short-overlay .s-title{font-size:15px;line-height:1.4}
+.short-overlay .sub-btn{pointer-events:auto;height:32px;font-size:13px}
+.short-actions{display:flex;flex-direction:column;gap:16px;align-self:flex-end;padding-bottom:8px}
+.short-act{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;font-weight:500}
+.short-act .circle{width:48px;height:48px;border-radius:50%;background:var(--surface);display:grid;place-items:center;transition:background .15s,transform .15s}
+.short-act:hover .circle{background:var(--surface2)}
+.short-act:active .circle{transform:scale(.92)}
+.short-act.on .circle{color:var(--blue)}
+
+/* ---------- Channel ---------- */
+.channel-banner{height:150px;border-radius:16px;margin:24px 24px 0;display:grid;place-items:center;color:rgba(255,255,255,.9);font-size:64px;font-weight:900;letter-spacing:-2px}
+.channel-head{display:flex;gap:22px;align-items:center;padding:26px 24px 6px;max-width:1400px;margin:0 auto}
+.channel-head .chan-avatar{width:140px;height:140px;font-size:58px}
+.channel-head h1{font-size:34px;font-weight:700}
+.channel-head .page-sub{margin:6px 0 14px}
+
+/* ---------- Panels, modals, toast, mini ---------- */
+.panel{position:fixed;top:52px;right:16px;width:min(400px,calc(100vw - 24px));max-height:calc(100dvh - 70px);overflow-y:auto;background:var(--surface);border-radius:16px;box-shadow:var(--shadow);z-index:400;padding:10px 0}
+.panel h3{font-size:16px;font-weight:500;padding:8px 18px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.panel h3 button{font-size:13px;color:var(--blue);font-weight:500}
+.notif-item{display:flex;gap:14px;padding:12px 18px;cursor:pointer;align-items:flex-start;width:100%;text-align:left}
+.notif-item:hover{background:var(--surface2)}
+.notif-item img{width:86px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none}
+.notif-item p{font-size:14px;line-height:1.45}
+.notif-item span{font-size:12px;color:var(--text2)}
+.menu-item{display:flex;align-items:center;gap:14px;width:100%;padding:11px 18px;font-size:14px;text-align:left}
+.menu-item:hover{background:var(--surface2)}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;gap:14px;align-items:center}
+.panel-head .avatar-btn{width:44px;height:44px;font-size:19px;margin:0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:500;display:grid;place-items:center;padding:18px}
+.modal{background:var(--surface);border-radius:18px;width:min(480px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;padding:24px;box-shadow:var(--shadow);animation:pop .18s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}}
+.modal h2{font-size:20px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.modal .modal-sub{color:var(--text2);font-size:14px;line-height:1.55;margin-bottom:18px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:500;margin-bottom:7px;color:var(--text2)}
+.field input,.field select{width:100%;height:44px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:0 14px;font-size:15px;color:var(--text);outline:none}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.form-error{display:none;background:rgba(255,0,51,.12);color:var(--red2);border-radius:10px;padding:11px 14px;font-size:14px;margin-bottom:16px;line-height:1.45}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.save-row{display:flex;align-items:center;gap:14px;padding:11px 4px;cursor:pointer;font-size:15px;width:100%;text-align:left;border-radius:10px}
+.save-row:hover{background:var(--surface2)}
+.checkbox{width:22px;height:22px;border:2px solid var(--text2);border-radius:5px;display:grid;place-items:center;flex:none;color:#fff}
+.checkbox.on{background:var(--blue);border-color:var(--blue)}
+.checkbox svg{width:15px;height:15px;opacity:0}
+.checkbox.on svg{opacity:1}
+.share-grid{display:flex;gap:18px;margin:8px 0 20px}
+.share-opt{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px}
+.share-opt .circle{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px}
+.copy-row{display:flex;gap:10px}
+.copy-row input{flex:1;min-width:0;height:42px;background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:0 13px;color:var(--text);font-size:14px;outline:none}
+#toast{position:fixed;left:24px;bottom:24px;background:var(--text);color:var(--bg);padding:14px 20px;border-radius:12px;font-size:14px;font-weight:500;z-index:900;box-shadow:var(--shadow);opacity:0;transform:translateY(14px);pointer-events:none;transition:.25s;max-width:calc(100vw - 48px)}
+#toast.show{opacity:1;transform:none}
+#mini{position:fixed;right:20px;bottom:20px;width:min(400px,calc(100vw - 32px));background:#000;border-radius:14px;overflow:hidden;z-index:600;box-shadow:var(--shadow);display:none}
+#mini.show{display:block}
+#mini .mini-player{position:relative;aspect-ratio:16/9}
+#mini iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#mini .mini-bar{display:flex;align-items:center;gap:8px;background:var(--surface);padding:9px 12px}
+#mini .mini-title{flex:1;min-width:0;font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bottom-nav{display:none}
+.playlist-cover{position:relative}
+.playlist-count{position:absolute;right:0;top:0;bottom:0;width:44%;background:rgba(0,0,0,.72);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:500;border-radius:0 var(--radius) var(--radius) 0}
+
+/* ---------- Responsive ---------- */
+@media(max-width:1100px){
+  .watch-wrap{grid-template-columns:minmax(0,1fr)}
+  .up-next{margin-top:8px}
+}
+@media(max-width:860px){
+  aside{transform:translateX(-105%);box-shadow:var(--shadow);width:250px}
+  body.drawer aside{transform:none}
+  body.mini aside{width:250px;padding:12px}
+  body.mini .side-label,body.mini .side-section,body.mini .side-footer{display:block}
+  body.mini .side-item{flex-direction:row;gap:24px;padding:0 12px;font-size:14px}
+  main,body.mini main{margin-left:0}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:140;opacity:0;pointer-events:none;transition:opacity .2s}
+  body.drawer .scrim{opacity:1;pointer-events:auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:30px 12px;padding:6px 14px 90px}
+  .chips{padding:10px 14px}
+  .shorts-shelf{grid-auto-columns:150px;padding:0 14px 8px}
+  .section-head{padding:16px 14px 12px}
+  .page{padding:18px 14px 90px}
+  .watch-wrap{padding:0 0 90px;gap:16px}
+  .watch-below{padding:0 14px}
+  .up-next{padding:0 14px}
+  body.theater .watch-below,body.theater .up-next{padding-left:14px;padding-right:14px}
+  .player-box{border-radius:0}
+  .row-thumb{width:150px}
+  .channel-banner{height:96px;margin:14px 14px 0;font-size:38px}
+  .channel-head{padding:18px 14px 4px;gap:16px}
+  .channel-head .chan-avatar{width:84px;height:84px;font-size:36px}
+  .channel-head h1{font-size:24px}
+  .bottom-nav{display:flex;position:fixed;left:0;right:0;bottom:0;height:58px;background:var(--bg);border-top:1px solid var(--border);z-index:200;padding-bottom:env(safe-area-inset-bottom)}
+  .bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px}
+  .bottom-nav button.active{font-weight:700}
+  .bottom-nav .create-plus{width:38px;height:26px;border:2px solid var(--text);border-radius:9px;display:grid;place-items:center;font-size:17px;line-height:1}
+  #toast{bottom:72px;left:14px}
+  #mini{bottom:70px;right:12px}
+  .short-slide{padding:10px;gap:10px}
+  .short-player{max-width:calc(100vw - 84px)}
+  .short-actions{gap:12px}
+  .short-act .circle{width:44px;height:44px}
+  .playlist-head{grid-template-columns:1fr!important}
+  .channel-head>div{min-width:0}
+  .channel-head h1{word-break:break-word}
+}
+@media(max-width:640px){
+  header{gap:6px;padding:0 10px}
+  .search-wrap{display:none}
+  body.searching .search-wrap{display:flex}
+  body.searching .logo,body.searching .header-actions,body.searching #menu-btn{display:none}
+  .mobile-search-btn{display:grid}
+  .create-btn{display:none}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .card-meta{padding:12px 2px 0}
+  .thumb{border-radius:0;margin:0 -14px}
+  .up-next .row-thumb{width:140px}
+}
+</style>
+
+<header>
+  <button class="icon-btn" id="menu-btn" aria-label="Menu"></button>
+  <button class="logo" data-act="nav" data-view="home" aria-label="YouTube Clone home">
+    <span class="logo-mark"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#fff"/></svg></span>
+    <span class="logo-text">YouTube</span><sup>PK</sup>
+  </button>
+  <div class="search-wrap">
+    <form class="search-box" id="search-form" autocomplete="off">
+      <input id="search-input" type="text" placeholder="Search" aria-label="Search">
+      <button class="search-btn" type="submit" aria-label="Search" id="search-btn"></button>
+      <div class="suggest" id="suggest" hidden></div>
+    </form>
+    <button class="mic-btn" id="mic-btn" data-act="mic" aria-label="Search with your voice"></button>
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn mobile-search-btn" data-act="mobile-search" aria-label="Search" id="mobile-search-btn"></button>
+    <button class="create-btn" data-act="create-open"><span class="icon" data-icon="plus"></span>Create</button>
+    <div class="bell-wrap">
+      <button class="icon-btn" data-act="bell" aria-label="Notifications" id="bell-btn"></button>
+      <span class="badge" id="notif-badge" hidden></span>
+    </div>
+    <button class="avatar-btn" data-act="avatar-menu" aria-label="Your account">U</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <div class="scrim" data-act="close-drawer"></div>
+  <main id="app"></main>
+</div>
+
+<nav class="bottom-nav" id="bottom-nav"></nav>
+<div id="panel-root"></div>
+<div id="modal-root"></div>
+<div id="mini"></div>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+/* ================= Icons (inline SVG, stroke style) ================= */
+const P={
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+ mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/>',
+ bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ home:'<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22v-8h6v8"/>',
+ shorts:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+ subs:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="m10 10.5 5 3-5 3z"/>',
+ history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+ playlist:'<path d="M4 6h13M4 10h13M4 14h9"/><path d="m16 14 6 3.5-6 3.5z"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ thumb:'<path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88z"/>',
+ share:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0-5 5v6"/>',
+ bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ dots:'<circle cx="12" cy="5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ play:'<path d="m7 4 13 8-13 8z" fill="currentColor" stroke="none"/>',
+ comment:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2m1 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
+ external:'<path d="M15 3h6v6M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/>',
+ theater:'<rect x="2" y="6" width="20" height="12" rx="2"/>',
+ mini:'<rect x="3" y="4" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="5" rx="1" fill="currentColor" stroke="none"/>',
+ expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+ music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+ game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v4M5 13h4"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.5" cy="14" r="1" fill="currentColor"/>',
+ film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ flask:'<path d="M10 2v6L4.5 18a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 8V2"/><path d="M8.5 2h7M7 15h10"/>',
+ code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13 4l-2 16"/>',
+ live:'<circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.8 4.8a10.2 10.2 0 0 0 0 14.4M19.2 4.8a10.2 10.2 0 0 1 0 14.4"/>',
+ leaf:'<path d="M5 21c0-9 5-16 16-16 0 11-7 16-16 16z"/><path d="M5 21c3-6 7-10 12-12"/>',
+ fire:'<path d="M12 22c4 0 7-2.9 7-7 0-3-2-5.5-3.5-7C14 6.5 13 5 13 2c-4 2.5-6 6-6 9-1-.5-1.7-1.4-2-2.5C4.4 10 4 12 4 14c0 4.6 3.6 8 8 8z"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/>',
+ chevD:'<path d="m6 9 6 6 6-6"/>',
+ chevU:'<path d="m6 15 6-6 6 6"/>'
+};
+function icon(n,cls){return '<span class="icon '+(cls||'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+(P[n]||'')+'</svg></span>';}
+
+/* ================= Catalog (every ID verified via YouTube oEmbed) ================= */
+const CATALOG=[{"id": "5Eqb_-j3FDA", "t": "Coke Studio | Season 14 | Pasoori | Ali Sethi x Shae Gill", "c": "Coke Studio Pakistan", "cat": "Urdu & Pakistani"}, {"id": "0e3GPea1Tyg", "t": "$456,000 Squid Game In Real Life!", "c": "MrBeast", "cat": "Entertainment"}, {"id": "QdBZY2fkU-0", "t": "Grand Theft Auto VI Trailer 1", "c": "Rockstar Games", "cat": "Gaming"}, {"id": "a18py61_F_w", "t": "Coke Studio Season 8| Tajdar-e-Haram| Atif Aslam", "c": "Coke Studio Pakistan", "cat": "Urdu & Pakistani"}, {"id": "jS4aFq5-91M", "t": "JavaScript Programming - Full Course", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "kJQP7kiw5Fk", "t": "Luis Fonsi - Despacito ft. Daddy Yankee", "c": "LuisFonsiVEVO", "cat": "Music"}, {"id": "SAcpESN_Fk4", "t": "Dil Diyan Gallan Song | Tiger Zinda Hai | Salman Khan, Katrina Kaif | Atif Aslam | Vishal & Shekhar", "c": "YRF", "cat": "Urdu & Pakistani"}, {"id": "KXmtNmNPh8g", "t": "lofi hip hop radio 24/7 | beats to relax, study and unwind | MatthewVerse", "c": "MatthewVerse", "cat": "Live", "live": 1}, {"id": "HXV3zeQKqGY", "t": "SQL Tutorial - Full Database Course for Beginners", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "wJO_vIDZn-I", "t": "A Minecraft Movie | Official Trailer", "c": "Warner Bros.", "cat": "Gaming"}, {"id": "7D4vNcK6D38", "t": "Coke Studio | Season 14 | Tu Jhoom | Naseebo Lal x Abida Parveen", "c": "Coke Studio Pakistan", "cat": "Urdu & Pakistani"}, {"id": "uYPbbksJxIg", "t": "Oppenheimer | New Trailer", "c": "Universal Pictures", "cat": "Film"}, {"id": "30LWjhZzg50", "t": "Learn TypeScript – Full Tutorial", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "ZMByI4s-D-Y", "t": "World's Roundest Object!", "c": "Veritasium", "cat": "Science"}, {"id": "5yx6BWlEVcY", "t": "Chillhop Radio - jazzy & lofi hip hop beats 🐾", "c": "Chillhop Music", "cat": "Live", "live": 1}, {"id": "hdI2bqOjy3c", "t": "JavaScript Crash Course For Beginners", "c": "Traversy Media", "cat": "Coding"}, {"id": "YE7VzlLtp-4", "t": "Big Buck Bunny", "c": "Blender", "cat": "Film"}, {"id": "SqcY0GlETPk", "t": "React Tutorial for Beginners", "c": "Programming with Mosh", "cat": "Coding"}, {"id": "1Rs2ND1ryYc", "t": "CSS Tutorial - Zero to Hero (Complete Course)", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "dQw4w9WgXcQ", "t": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)", "c": "Rick Astley", "cat": "Music"}, {"id": "fJ9rUzIMcZQ", "t": "Queen – Bohemian Rhapsody (Official Video Remastered)", "c": "Queen Official", "cat": "Music"}, {"id": "1La4QzGeaaQ", "t": "Peru 8K HDR 60FPS (FUHD)", "c": "Jacob + Katie Schwarz", "cat": "Nature"}, {"id": "YoHD9XEInc0", "t": "Inception (2010) Official Trailer #1 - Christopher Nolan Movie HD", "c": "Rotten Tomatoes Classic Trailers", "cat": "Film"}, {"id": "gmA6MrX81z4", "t": "Red Dead Redemption 2 Trailer", "c": "Rockstar Games", "cat": "Gaming"}, {"id": "6ZfuNTqbHE8", "t": "Marvel Studios' Avengers: Infinity War Official Trailer", "c": "Marvel Entertainment", "cat": "Film"}, {"id": "aJOTlE1K90k", "t": "Maroon 5 - Girls Like You ft. Cardi B (Official Music Video)", "c": "Maroon5VEVO", "cat": "Music"}, {"id": "RGOj5yH7evk", "t": "Git and GitHub for Beginners - Crash Course", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "UB1O30fR-EE", "t": "HTML Crash Course For Absolute Beginners", "c": "Traversy Media", "cat": "Coding"}, {"id": "7PCkvCPvDXk", "t": "Meghan Trainor - All About That Bass (Official Video)", "c": "MeghanTrainorVEVO", "cat": "Music"}, {"id": "Way9Dexny3w", "t": "Dune: Part Two | Official Trailer", "c": "Warner Bros.", "cat": "Film"}, {"id": "fLexgOxsZu0", "t": "Bruno Mars - The Lazy Song (Official Music Video)", "c": "Bruno Mars", "cat": "Music"}, {"id": "YDz8iwB6sIg", "t": "Easy Fast Food Magic Trick for Drive Thru (Prank)", "c": "Zach King", "cat": "Entertainment"}, {"id": "JTvcpdfGUtQ", "t": "What Is The Speed of Dark?", "c": "Vsauce", "cat": "Science"}, {"id": "LXb3EKWsInQ", "t": "COSTA RICA IN 4K 60fps HDR (ULTRA HD)", "c": "Jacob + Katie Schwarz", "cat": "Nature"}, {"id": "8aGhZQkoFbQ", "t": "What the heck is the event loop anyway? | Philip Roberts | JSConf EU", "c": "JSConf", "cat": "Coding"}, {"id": "eKFTSSKCzWA", "t": "Relaxing Nature Sounds for Sleeping - Natural Calm Forest Waterfall Music Meditation Sound for Study", "c": "johnnielawson", "cat": "Nature"}, {"id": "8jLOx1hD3_o", "t": "C++ Programming Course - Beginner to Advanced", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "YQHsXMglC9A", "t": "Adele - Hello (Official Music Video)", "c": "Adele", "cat": "Music"}, {"id": "hLQl3WQQoQ0", "t": "Adele - Someone Like You (Official Music Video)", "c": "Adele", "cat": "Music"}, {"id": "WU0gvPcc3jQ", "t": "The Matrix Awakens: An Unreal Engine 5 Experience", "c": "Unreal Engine", "cat": "Gaming"}, {"id": "hTWKbfoikeg", "t": "Nirvana - Smells Like Teen Spirit (Official Music Video)", "c": "NirvanaVEVO", "cat": "Music"}, {"id": "QImCld9YubE", "t": "Why Are You Alive – Life, Energy & ATP", "c": "Kurzgesagt – In a Nutshell", "cat": "Science"}, {"id": "9bZkp7q19f0", "t": "PSY - GANGNAM STYLE(강남스타일) M/V", "c": "officialpsy", "cat": "Music"}, {"id": "OPf0YbXqDm0", "t": "Mark Ronson - Uptown Funk (Official Video) ft. Bruno Mars", "c": "MarkRonsonVEVO", "cat": "Music"}, {"id": "VAdGW7QDJiU", "t": "JAWAN: Chaleya (Hindi) | Shah Rukh Khan | Nayanthara | Atlee | Anirudh | Arijit S, Shilpa R | Kumaar", "c": "T-Series", "cat": "Urdu & Pakistani"}, {"id": "kffacxfA7G4", "t": "Justin Bieber - Baby ft. Ludacris", "c": "JustinBieberVEVO", "cat": "Music"}, {"id": "JGwWNGJdvx8", "t": "Ed Sheeran - Shape of You (Official Music Video)", "c": "Ed Sheeran", "cat": "Music"}, {"id": "aqz-KE-bpKQ", "t": "Big Buck Bunny 60fps 4K - Official Blender Foundation Short Film", "c": "Blender", "cat": "Film"}, {"id": "qz0aGYrrlhU", "t": "HTML Tutorial for Beginners: HTML Crash Course", "c": "Programming with Mosh", "cat": "Coding"}, {"id": "fNk_zzaMoSs", "t": "Vectors | Chapter 1, Essence of linear algebra", "c": "3Blue1Brown", "cat": "Science"}, {"id": "pRpeEdMmmQ0", "t": "Shakira - Waka Waka (This Time for Africa) (The Official 2010 FIFA World Cup™ Song)", "c": "shakiraVEVO", "cat": "Music"}, {"id": "09R8_2nJtjg", "t": "Maroon 5 - Sugar (Official Music Video)", "c": "Maroon5VEVO", "cat": "Music"}, {"id": "_uQrJ0TkZlc", "t": "Python Full Course for Beginners", "c": "Programming with Mosh", "cat": "Coding"}, {"id": "wGQHQc_3ycE", "t": "Super Mario Odyssey - Game Trailer - Nintendo E3 2017", "c": "Nintendo of America", "cat": "Gaming"}, {"id": "1rPxiXXxftE", "t": "The Legend of Zelda: Breath of the Wild - Official Game Trailer - Nintendo E3 2016", "c": "Nintendo of America", "cat": "Gaming"}, {"id": "c0i88t0Kacs", "t": "The Witcher 3: Wild Hunt - Killing Monsters Cinematic Trailer", "c": "The Witcher", "cat": "Gaming"}, {"id": "xoxhDk-hwuo", "t": "Glitter Bomb 1.0 vs Porch Pirates", "c": "Mark Rober", "cat": "Science"}, {"id": "aircAruvnKk", "t": "But what is a neural network? | Deep learning chapter 1", "c": "3Blue1Brown", "cat": "Science"}, {"id": "rfscVS0vtbw", "t": "Learn Python - Full Course for Beginners [Tutorial]", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "AgX2II9si7w", "t": "Full Song: Tujhe Kitna Chahne Lage | Kabir Singh | Mithoon Feat. Arijit Singh | Shahid K, Kiara A", "c": "T-Series", "cat": "Urdu & Pakistani"}, {"id": "kw4tT7SCmaY", "t": "Coke Studio Season 9| Afreen Afreen| Rahat Fateh Ali Khan & Momina Mustehsan", "c": "Coke Studio Pakistan", "cat": "Urdu & Pakistani"}, {"id": "wm5gMKuwSYk", "t": "Next.js Full Course 2024 | Build and Deploy a Full Stack App Using the Official React Framework", "c": "JS Mastery", "cat": "Coding"}, {"id": "bMknfKXIFA8", "t": "React Course - Beginner's Tutorial for React JavaScript Library [2022]", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "Grr0FlC8SQA", "t": "Kalank Title Track - Lyrical | Alia Bhatt , Varun Dhawan | Arijit Singh | Pritam| Amitabh", "c": "Zee Music Company", "cat": "Urdu & Pakistani"}, {"id": "5qap5aO4i9A", "t": "lofi hip hop radio - beats to relax/study to", "c": "Lofi Girl", "cat": "Live", "live": 1}, {"id": "60ItHLz5WEA", "t": "Alan Walker - Faded", "c": "Alan Walker", "cat": "Music"}, {"id": "mqqft2x_Aa4", "t": "THE BATMAN – Main Trailer", "c": "Warner Bros.", "cat": "Film"}, {"id": "TcMBFSGVi1c", "t": "Marvel Studios' Avengers: Endgame - Official Trailer", "c": "Marvel Entertainment", "cat": "Film"}, {"id": "gCNeDWCI0vo", "t": "🔴 Al Jazeera English | Live", "c": "Al Jazeera English", "cat": "Live", "live": 1}, {"id": "R6MlUcmOul8", "t": "Tears of Steel - Blender VFX Open Movie", "c": "Blender", "cat": "Film"}, {"id": "rYEDA3JcQqw", "t": "Adele - Rolling in the Deep (Official Music Video)", "c": "Adele", "cat": "Music"}, {"id": "2vjPBrBU-TM", "t": "Sia - Chandelier (Official Video)", "c": "SiaVEVO", "cat": "Music"}, {"id": "XqZsoesa55w", "t": "Baby Shark Dance | #babyshark Most Viewed Video | Animal Songs | PINKFONG Songs for Children", "c": "Baby Shark - Pinkfong Kids’ Songs & Stories", "cat": "Music"}, {"id": "bHIhgxav9LY", "t": "The Biggest Misconception About Electricity", "c": "Veritasium", "cat": "Science"}, {"id": "QkkoHAzjnUs", "t": "Grand Theft Auto V Trailer", "c": "Rockstar Games", "cat": "Gaming"}, {"id": "LuKwFajn37U", "t": "DW News livestream | Headline news from around the world", "c": "DW News", "cat": "Live", "live": 1}, {"id": "4xDzrJKXOOY", "t": "synthwave radio 🌌 beats to chill/game to", "c": "Lofi Girl", "cat": "Live", "live": 1}, {"id": "fDek6cYijxI", "t": "Chaos: The Science of the Butterfly Effect", "c": "Veritasium", "cat": "Science"}, {"id": "fqMOX6JJhGo", "t": "Docker Tutorial for Beginners - A Full DevOps Course on How to Run Applications in Containers", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "H8WJ2KENlK0", "t": "Biological Molecules - You Are What You Eat: Crash Course Biology #3", "c": "CrashCourse", "cat": "Science"}, {"id": "iG9CE55wbtY", "t": "Do schools kill creativity? | Sir Ken Robinson | TED", "c": "TED", "cat": "Science"}, {"id": "e-P5IFTqB98", "t": "Black Holes Explained – From Birth to Death", "c": "Kurzgesagt – In a Nutshell", "cat": "Science"}, {"id": "gvyUuxdRdR4", "t": "Raataan Lambiyan – Official Video | Shershaah | Sidharth – Kiara | Tanishk B| Jubin Nautiyal  |Asees", "c": "Sony Music India", "cat": "Urdu & Pakistani"}, {"id": "zSWdZVtXT7E", "t": "Interstellar - Trailer - Official Warner Bros. UK", "c": "Warner Bros. UK & Ireland", "cat": "Film"}, {"id": "cYOB941gyXI", "t": "Hawayein - Lyrical Video | Jab Harry Met Sejal | Shah Rukh Khan, Anushka | Arijit Singh | Pritam", "c": "Sony Music India", "cat": "Urdu & Pakistani"}, {"id": "pykpO5kQJ98", "t": "Euronews English Live", "c": "euronews", "cat": "Live", "live": 1}, {"id": "MmB9b5njVbA", "t": "Official Minecraft Trailer", "c": "Minecraft", "cat": "Gaming"}, {"id": "YVkUvmDQ3HY", "t": "Eminem - Without Me (Official Music Video)", "c": "EminemVEVO", "cat": "Music"}, {"id": "sNhhvQGsMEc", "t": "The Fermi Paradox — Where Are All The Aliens? (1/2)", "c": "Kurzgesagt – In a Nutshell", "cat": "Science"}, {"id": "Umqb9KENgmk", "t": "\"Tum Hi Ho\" Aashiqui 2 Full Song With Lyrics | Aditya Roy Kapur, Shraddha Kapoor", "c": "T-Series", "cat": "Urdu & Pakistani"}, {"id": "6-n_szx2XRE", "t": "Rahat Fateh Ali Khan - Zaroori Tha", "c": "RahatFAKhanVEVO", "cat": "Urdu & Pakistani"}, {"id": "BddP6PYo2gs", "t": "Kesariya - Brahmāstra | Ranbir Kapoor, Alia Bhatt | Pritam | Arijit Singh | Amitabh Bhattacharya| 4K", "c": "Sony Music India", "cat": "Urdu & Pakistani"}, {"id": "W6NZfCO5SIk", "t": "JavaScript Course for Beginners – Your First Step to Web Development", "c": "Programming with Mosh", "cat": "Coding"}, {"id": "9bqk6ZUsKyA", "t": "I Spent 50 Hours Buried Alive", "c": "MrBeast", "cat": "Entertainment"}, {"id": "hFZFjoX2cGg", "t": "Backyard Squirrel Maze 1.0- Ninja Warrior Course", "c": "Mark Rober", "cat": "Science"}, {"id": "CevxZvSJLk8", "t": "Katy Perry - Roar", "c": "KatyPerryVEVO", "cat": "Music"}, {"id": "8X2kIfS6fb8", "t": "Cyberpunk 2077 — Official E3 2018 Trailer", "c": "Cyberpunk 2077", "cat": "Gaming"}, {"id": "WUvTyaaNkzM", "t": "The essence of calculus", "c": "3Blue1Brown", "cat": "Science"}, {"id": "DZGINaRUEkU", "t": "Symphony of Science - the Quantum World!", "c": "melodysheep", "cat": "Science"}, {"id": "fBNz5xF-Kx4", "t": "Node.js Crash Course", "c": "Traversy Media", "cat": "Coding"}, {"id": "WhWc3b3KhnY", "t": "Spring - Blender Open Movie", "c": "Blender Studio", "cat": "Film"}, {"id": "2gUtfBmw86Y", "t": "Fortnite Battle Royale - Gameplay Trailer (Play Free Now!)", "c": "Fortnite", "cat": "Gaming"}, {"id": "e-ORhEE9VVg", "t": "Taylor Swift - Blank Space", "c": "Taylor Swift", "cat": "Music"}, {"id": "nfWlot6h_JM", "t": "Taylor Swift - Shake It Off", "c": "Taylor Swift", "cat": "Music"}, {"id": "450p7goxZqg", "t": "John Legend - All of Me (Official Video)", "c": "johnlegendVEVO", "cat": "Music"}, {"id": "pQN-pnXPaVg", "t": "HTML Full Course - Build a Website Tutorial", "c": "freeCodeCamp.org", "cat": "Coding"}, {"id": "E3Huy2cdih0", "t": "ELDEN RING - Official Gameplay Reveal", "c": "BANDAI NAMCO Europe", "cat": "Gaming"}, {"id": "yfoY53QXEnI", "t": "CSS Crash Course For Absolute Beginners", "c": "Traversy Media", "cat": "Coding"}, {"id": "7CqJlxBYj-M", "t": "Learn the MERN Stack - Full Tutorial (MongoDB, Express, React, Node.js)", "c": "freeCodeCamp.org", "cat": "Coding"}];
+const SHORTS=[{"id": "loSYm6pWOGo", "t": "Making @MrBeast with 36 cubes 🧩 #shorts", "c": "SAMIislive", "cat": "Shorts", "short": 1}, {"id": "Icb_IiauzDk", "t": "Why I Got Banned From Beach Volleyball", "c": "Zach King", "cat": "Shorts", "short": 1}, {"id": "qQ7h_91Msog", "t": "Real Magic can be a work of art  @cocacola #CokePartner", "c": "Zach King", "cat": "Shorts", "short": 1}, {"id": "SMcJ8Wf3NlU", "t": "One bowl will turn into three, and then it will vanish completely. #shorts #bowlmagic", "c": "MrVenish", "cat": "Shorts", "short": 1}, {"id": "GVYZxEiHvts", "t": "How to Make a Viral Short with This Classic Song ✨ Dil Deewana 4K Status #Shorts #Viral", "c": "Reel", "cat": "Shorts", "short": 1}, {"id": "d53Zk28esmU", "t": "GitHub is having some major issues right now…", "c": "Fireship", "cat": "Shorts", "short": 1}, {"id": "RkGuvW-0qfI", "t": "Every Sport Ruined by a 16-Pound Bowling Ball 🎳🎳", "c": "chaem", "cat": "Shorts", "short": 1}, {"id": "5nHVUfw5B-4", "t": "Ranking the craziest frisbee throws 🥏 #1 is unreal #shorts", "c": "Sportaholics", "cat": "Shorts", "short": 1}, {"id": "OJLaxGA9ZNk", "t": "This Golf Shot Broke the Internet! ⛳️🤯", "c": "Chase Cole", "cat": "Shorts", "short": 1}, {"id": "x_5lSUd8ILg", "t": "Shae Gill - Woh Ishq Jo Humsy Rooth Gaya 💔", "c": "Yaad", "cat": "Shorts", "short": 1}];
+
+const CATEGORIES=['All','Music','Urdu & Pakistani','Coding','Science','Film','Gaming','Entertainment','Nature','Live'];
+
+/* ================= State ================= */
+const LS_KEY='um4r-youtube-clone-v1';
+let S={subs:[],likes:{},watchLater:[],playlists:[],history:[],comments:{},userVideos:[],theme:'dark',notifRead:false,searchHistory:[]};
+try{const raw=localStorage.getItem(LS_KEY);if(raw)S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(S));}catch(e){}}
+document.documentElement.dataset.theme=S.theme||'dark';
+
+let route={view:'home',param:'All'};
+let queue=null;           // playlist queue of ids for up-next
+let miniId=null;
+let toastTimer=null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function allVideos(){return S.userVideos.concat(CATALOG);}
+function allShorts(){return S.userVideos.filter(v=>v.short).concat(SHORTS);}
+function findVideo(id){return allVideos().concat(SHORTS).find(v=>v.id===id)||null;}
+function thumb(v){return 'https://i.ytimg.com/vi/'+v.id+'/maxresdefault.jpg';}
+function thumbFallback(el,id){el.onerror=null;el.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';}
+function shortThumb(v){return 'https://i.ytimg.com/vi/'+v.id+'/oardefault.jpg';}
+function hue(name){let h=0;for(let i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))%360;return h;}
+function avatar(name,size){const h=hue(name);return '<span class="chan-avatar" data-act="channel" data-param="'+esc(name)+'" title="'+esc(name)+'" style="background:linear-gradient(135deg,hsl('+h+',65%,42%),hsl('+((h+50)%360)+',70%,32%))'+(size?';width:'+size+'px;height:'+size+'px;font-size:'+Math.round(size*.42)+'px':'')+'">'+esc((name||'?').trim().charAt(0).toUpperCase())+'</span>';}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+function relTime(ts){const s=Math.floor((Date.now()-ts)/1000);if(s<60)return'just now';const m=Math.floor(s/60);if(m<60)return m+' minute'+(m>1?'s':'')+' ago';const h=Math.floor(m/60);if(h<24)return h+' hour'+(h>1?'s':'')+' ago';const d=Math.floor(h/24);return d+' day'+(d>1?'s':'')+' ago';}
+function isSub(c){return S.subs.includes(c);}
+function subBtn(channel,extraCls){const on=isSub(channel);return '<button class="sub-btn '+(on?'on':'')+' '+(extraCls||'')+'" data-act="subscribe" data-param="'+esc(channel)+'">'+(on?'Subscribed':'Subscribe')+'</button>';}
+function refreshSubButtons(){document.querySelectorAll('[data-act="subscribe"]').forEach(b=>{const on=isSub(b.dataset.param);b.classList.toggle('on',on);b.textContent=on?'Subscribed':'Subscribe';});renderSidebar();updateBadge();}
+
+/* ================= Header / sidebar / bottom nav ================= */
+$('#menu-btn').innerHTML=icon('menu');
+$('#search-btn').innerHTML=icon('search');
+$('#mic-btn').innerHTML=icon('mic');
+$('#bell-btn').innerHTML=icon('bell');
+$('#mobile-search-btn').innerHTML=icon('search');
+document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">'+P[el.dataset.icon]+'</svg>';});
+
+const EXPLORE=[['Music','music'],['Urdu & Pakistani','music'],['Coding','code'],['Science','flask'],['Film','film'],['Gaming','game'],['Nature','leaf'],['Live','live']];
+function sideItem(view,param,ic,label){const active=route.view===view&&String(route.param)===String(param);return '<button class="side-item '+(active?'active':'')+'" data-act="nav" data-view="'+view+'" data-param="'+esc(param)+'">'+icon(ic)+'<span class="side-label">'+label+'</span></button>';}
+function renderSidebar(){
+  let h=sideItem('home','All','home','Home')+sideItem('shorts','','shorts','Shorts')+sideItem('subs','','subs','Subscriptions');
+  h+='<div class="side-section"><h3>You</h3>'
+    +sideItem('library','history','history','History')
+    +sideItem('library','playlists','playlist','Playlists')
+    +sideItem('library','watchlater','clock','Watch Later')
+    +sideItem('library','liked','thumb','Liked videos')
+    +sideItem('library','yourvideos','play','Your videos')+'</div>';
+  if(S.subs.length){
+    h+='<div class="side-section"><h3>Subscriptions</h3>'+S.subs.map(c=>'<button class="side-chan" data-act="channel" data-param="'+esc(c)+'">'+avatar(c,26)+'<span class="side-label" style="overflow:hidden;text-overflow:ellipsis">'+esc(c)+'</span></button>').join('')+'</div>';
+  }
+  h+='<div class="side-section"><h3>Explore</h3>'+EXPLORE.map(e=>sideItem('home',e[0],e[1],e[0])).join('')+'</div>';
+  h+='<div class="side-footer">YouTube Clone<br>Designed &amp; built by <b>UM4R F4ROOQ</b><br><br>Unofficial clone built for learning &amp; portfolio. Not affiliated with YouTube or Google. Videos play through the official YouTube embed player.</div>';
+  $('#sidebar').innerHTML=h;
+}
+function renderBottomNav(){
+  const items=[['home','All','home','Home'],['shorts','','shorts','Shorts'],['create','','plus',''],['subs','','subs','Subscriptions'],['library','you','user','You']];
+  $('#bottom-nav').innerHTML=items.map(i=>{
+    if(i[0]==='create')return '<button data-act="create-open" aria-label="Create"><span class="create-plus">+</span></button>';
+    const active=route.view===i[0]&&(i[0]!=='library'||['you','history','playlists','watchlater','liked','yourvideos'].includes(route.param));
+    return '<button class="'+(active?'active':'')+'" data-act="nav" data-view="'+i[0]+'" data-param="'+i[1]+'">'+icon(i[2])+'<span>'+i[3]+'</span></button>';
+  }).join('');
+}
+function notifications(){
+  if(!S.subs.length)return[];
+  return allVideos().filter(v=>S.subs.includes(v.c)).slice(0,15).map(v=>({v,text:'<b>'+esc(v.c)+'</b> uploaded: '+esc(v.t)}));
+}
+function updateBadge(){
+  const n=S.notifRead?0:notifications().length;
+  const b=$('#notif-badge');b.hidden=!n;b.textContent=n>9?'9+':n;
+}
+
+/* ================= Cards ================= */
+function videoCard(v){
+  return '<article class="card" data-act="open-video" data-param="'+v.id+'">'
+    +'<div class="thumb"><img loading="lazy" src="'+thumb(v)+'" onerror="thumbFallback(this,\''+v.id+'\')" alt="">'
+    +(v.live?'<span class="live-badge">LIVE</span>':'')+'</div>'
+    +'<div class="card-meta">'+avatar(v.c)
+    +'<div style="min-width:0"><div class="card-title">'+esc(v.t)+'</div>'
+    +'<div class="card-sub"><span class="chan-name" data-act="channel" data-param="'+esc(v.c)+'">'+esc(v.c)+'</span><br><span class="cat-tag">'+esc(v.cat)+'</span></div>'
+    +'</div></div></article>';
+}
+function shortCard(s){
+  return '<article class="short-card" data-act="open-short" data-param="'+s.id+'">'
+    +'<div class="short-thumb"><img loading="lazy" src="'+shortThumb(s)+'" onerror="thumbFallback(this,\''+s.id+'\')" alt=""></div>'
+    +'<div class="short-title">'+esc(s.t)+'</div><div class="short-sub">'+esc(s.c)+'</div></article>';
+}
+function rowCard(v,opts){
+  opts=opts||{};
+  return '<article class="row-card" data-act="open-video" data-param="'+v.id+'">'
+    +'<div class="row-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/mqdefault.jpg" alt="">'+(v.live?'<span class="live-badge">LIVE</span>':'')+'</div>'
+    +'<div class="row-info"><div class="row-title">'+esc(v.t)+'</div>'
+    +'<div class="row-sub"><span data-act="channel" data-param="'+esc(v.c)+'">'+esc(v.c)+'</span> · '+esc(v.cat)+'</div></div>'
+    +(opts.remove?'<div class="row-actions"><button class="icon-btn" data-act="'+opts.remove+'" data-param="'+v.id+'" '+(opts.extra||'')+' aria-label="Remove">'+icon('x')+'</button></div>':'')
+    +'</article>';
+}
+function emptyState(emoji,title,text,btn){
+  return '<div class="empty"><div class="big">'+emoji+'</div><h3>'+title+'</h3><p>'+text+'</p>'+(btn||'')+'</div>';
+}
+function chipsHTML(active){
+  return '<div class="chips">'+CATEGORIES.map(c=>'<button class="chip '+(c===active?'active':'')+'" data-act="chip" data-param="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>';
+}
+function shortsShelf(title){
+  const sh=allShorts();if(!sh.length)return'';
+  return '<div class="section-head"><span class="shorts-logo">'+icon('shorts')+'</span><h2>'+(title||'Shorts')+'</h2></div>'
+    +'<div class="shorts-shelf">'+sh.map(shortCard).join('')+'</div>';
+}
+
+/* ================= Views ================= */
+function viewHome(cat){
+  cat=cat||'All';
+  const vids=allVideos().filter(v=>!v.short&&(cat==='All'||v.cat===cat));
+  let h=chipsHTML(cat);
+  if(!vids.length){h+=emptyState('📺','No videos here yet','This category is empty right now. Add any YouTube video with the Create button.','<button class="btn primary" data-act="create-open">Add a video</button>');return h;}
+  const first=vids.slice(0,8),rest=vids.slice(8);
+  h+='<div class="grid">'+first.map(videoCard).join('')+'</div>';
+  if(cat==='All')h+=shortsShelf('Shorts');
+  if(rest.length)h+='<div class="grid">'+rest.map(videoCard).join('')+'</div>';
+  return h;
+}
+function upNextFor(v){
+  let pool;
+  if(queue&&queue.length){pool=queue.map(findVideo).filter(Boolean).filter(x=>x.id!==v.id);}
+  else{
+    const same=allVideos().filter(x=>!x.short&&x.cat===v.cat&&x.id!==v.id);
+    const other=allVideos().filter(x=>!x.short&&x.cat!==v.cat&&x.id!==v.id);
+    pool=same.concat(other);
+  }
+  return pool.slice(0,18);
+}
+function likeState(id){return S.likes[id]||0;}
+function commentsHTML(id){
+  const list=(S.comments[id]||[]).slice().reverse();
+  let h='<div class="comments"><h3>'+list.length+' Comment'+(list.length===1?'':'s')+'</h3>';
+  h+='<form class="comment-form" data-comment-form="'+id+'"><span class="chan-avatar">U</span><div class="comment-input-wrap">'
+    +'<input type="text" name="text" placeholder="Add a comment…" autocomplete="off" maxlength="500">'
+    +'<div class="comment-form-actions"><button type="button" class="btn" data-act="comment-cancel">Cancel</button>'
+    +'<button type="submit" class="btn primary">Comment</button></div></div></form>';
+  if(!list.length)h+='<p style="color:var(--text2);font-size:14px">No comments yet. Be the first to share your thoughts.</p>';
+  h+=list.map((c,i)=>'<div class="comment"><span class="chan-avatar" style="background:linear-gradient(135deg,#ff0033,#7b1fa2)">U</span>'
+    +'<div class="comment-body"><div class="comment-head"><b>@UM4R-F4ROOQ</b><span>'+relTime(c.ts)+'</span></div>'
+    +'<div class="comment-text">'+esc(c.text)+'</div>'
+    +'<button class="comment-del" data-act="comment-delete" data-param="'+id+'" data-idx="'+(list.length-1-i)+'">Delete</button>'
+    +'</div></div>').join('');
+  return h+'</div>';
+}
+function viewWatch(id){
+  const v=findVideo(id);
+  if(!v)return emptyState('😕','Video not found','This video is not in the clone catalog anymore.','<button class="btn primary" data-act="nav" data-view="home" data-param="All">Back to Home</button>');
+  const like=likeState(id),saved=S.watchLater.includes(id);
+  const up=upNextFor(v);
+  let h='<div class="watch-wrap"><div class="watch-main">'
+    +'<div class="player-box"><iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0" title="'+esc(v.t)+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+    +'<div class="watch-below"><h1 class="watch-title">'+esc(v.t)+'</h1>'
+    +'<div class="watch-bar"><div class="chan-row">'+avatar(v.c,40)
+    +'<div><div class="chan-name-lg" data-act="channel" data-param="'+esc(v.c)+'">'+esc(v.c)+'</div><div class="chan-sub">'+esc(v.cat)+(v.live?' · Live now':'')+'</div></div>'
+    +subBtn(v.c)+'</div>'
+    +'<div class="action-group"><button data-act="like" data-param="'+id+'" class="'+(like===1?'on':'')+'" aria-label="Like">'+icon('thumb')+'<span>Like</span></button><span class="sep"></span>'
+    +'<button data-act="dislike" data-param="'+id+'" class="'+(like===-1?'on':'')+'" aria-label="Dislike" style="transform:scaleY(-1)">'+icon('thumb')+'</button></div>'
+    +'<button class="pill-btn" data-act="share" data-param="'+id+'">'+icon('share')+'Share</button>'
+    +'<button class="pill-btn '+(saved?'on':'')+'" data-act="save" data-param="'+id+'">'+icon('bookmark')+(saved?'Saved':'Save')+'</button>'
+    +'<button class="pill-btn" data-act="theater">'+icon('theater')+'Theater</button>'
+    +'<button class="pill-btn" data-act="mini" data-param="'+id+'">'+icon('mini')+'Miniplayer</button>'
+    +'</div>'
+    +'<div class="desc-box" data-act="desc-toggle"><div class="desc-meta">'+esc(v.cat)+' · '+esc(v.c)+(v.live?' · 🔴 Live':'')+'</div>'
+    +'<div class="desc-body">Watching through the official YouTube embed player inside this clone. '
+    +'Like, subscribe, comment, save to playlists and build your library — everything is stored in your browser.<br>'
+    +'<a href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener" data-stop>Open on YouTube '+icon('external')+'</a>'
+    +'<span class="desc-more" hidden><br><br>Designed &amp; built by UM4R F4ROOQ. Unofficial clone for learning &amp; portfolio — not affiliated with YouTube or Google.</span>'
+    +'</div><b class="desc-toggle-label">…more</b></div>'
+    +commentsHTML(id)
+    +'</div></div>'
+    +'<div class="up-next"><h3>'+(queue?'Playlist queue':'Up next')+'</h3><div class="list-rows">'
+    +up.map(x=>rowCard(x)).join('')+'</div></div></div>';
+  return h;
+}
+let shortsObserver=null;
+function viewShorts(startId){
+  const sh=allShorts();
+  if(!sh.length)return emptyState('⚡','No Shorts yet','Add a Short with the Create button by pasting its link.','<button class="btn primary" data-act="create-open">Add a Short</button>');
+  let ordered=sh;
+  if(startId){const i=sh.findIndex(s=>s.id===startId);if(i>0)ordered=sh.slice(i).concat(sh.slice(0,i));}
+  return '<div class="shorts-view" id="shorts-view">'+ordered.map(s=>{
+    const like=likeState(s.id),saved=S.watchLater.includes(s.id);
+    return '<section class="short-slide" data-short-id="'+s.id+'">'
+    +'<div class="short-player"><img class="short-poster" src="'+shortThumb(s)+'" onerror="thumbFallback(this,\''+s.id+'\')" alt="" data-act="short-play" data-param="'+s.id+'">'
+    +'<div class="short-overlay"><div class="s-chan">'+avatar(s.c,34)+'<span data-act="channel" data-param="'+esc(s.c)+'">'+esc(s.c)+'</span>'+subBtn(s.c)+'</div>'
+    +'<div class="s-title">'+esc(s.t)+'</div></div></div>'
+    +'<div class="short-actions">'
+    +'<button class="short-act '+(like===1?'on':'')+'" data-act="like" data-param="'+s.id+'"><span class="circle">'+icon('thumb')+'</span>Like</button>'
+    +'<button class="short-act '+(like===-1?'on':'')+'" data-act="dislike" data-param="'+s.id+'"><span class="circle" style="transform:scaleY(-1)">'+icon('thumb')+'</span>Dislike</button>'
+    +'<button class="short-act" data-act="short-comments" data-param="'+s.id+'"><span class="circle">'+icon('comment')+'</span>'+(S.comments[s.id]?S.comments[s.id].length:0)+'</button>'
+    +'<button class="short-act" data-act="share" data-param="'+s.id+'"><span class="circle">'+icon('share')+'</span>Share</button>'
+    +'<button class="short-act '+(saved?'on':'')+'" data-act="save" data-param="'+s.id+'"><span class="circle">'+icon('bookmark')+'</span>Save</button>'
+    +'</div></section>';
+  }).join('')+'</div>';
+}
+function activateShort(slide){
+  document.querySelectorAll('.short-slide iframe').forEach(f=>f.remove());
+  document.querySelectorAll('.short-slide .short-poster').forEach(p=>p.style.display='');
+  const id=slide.dataset.shortId;
+  const poster=slide.querySelector('.short-poster');if(poster)poster.style.display='none';
+  const ifr=document.createElement('iframe');
+  ifr.src='https://www.youtube.com/embed/'+id+'?autoplay=1&loop=1&playlist='+id+'&rel=0&playsinline=1';
+  ifr.title='Short';ifr.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  ifr.allowFullscreen=true;ifr.referrerPolicy='strict-origin-when-cross-origin';
+  slide.querySelector('.short-player').prepend(ifr);
+  addHistory(id);
+}
+function initShorts(){
+  const view=$('#shorts-view');if(!view)return;
+  if(shortsObserver)shortsObserver.disconnect();
+  shortsObserver=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>0.55)activateShort(e.target);});
+  },{root:view,threshold:[0.55]});
+  view.querySelectorAll('.short-slide').forEach(s=>shortsObserver.observe(s));
+}
+function viewChannel(name){
+  const vids=allVideos().filter(v=>v.c===name&&!v.short);
+  const sh=allShorts().filter(v=>v.c===name);
+  const cats=[...new Set(vids.map(v=>v.cat))].join(' · ');
+  const h1=hue(name);
+  let h='<div class="channel-banner" style="background:linear-gradient(120deg,hsl('+h1+',65%,38%),hsl('+((h1+70)%360)+',70%,26%))">'+esc(name)+'</div>'
+    +'<div class="channel-head">'+avatar(name,140)
+    +'<div><h1>'+esc(name)+'</h1><p class="page-sub">'+(vids.length+sh.length)+' video'+(vids.length+sh.length===1?'':'s')+' in this clone'+(cats?' · '+esc(cats):'')+'</p>'
+    +subBtn(name)+'</div></div>';
+  if(sh.length)h+=shortsShelf('Shorts');
+  if(vids.length)h+='<div class="section-head"><h2>Videos</h2></div><div class="grid">'+vids.map(videoCard).join('')+'</div>';
+  if(!vids.length&&!sh.length)h+='<div class="page">'+emptyState('📭','Nothing here yet','This channel has no videos in the clone catalog.')+'</div>';
+  return h;
+}
+function suggestedChannels(){
+  const seen={};const out=[];
+  allVideos().forEach(v=>{if(!seen[v.c]&&!isSub(v.c)){seen[v.c]=1;out.push(v.c);}});
+  return out.slice(0,8);
+}
+function viewSubs(){
+  const vids=allVideos().filter(v=>!v.short&&S.subs.includes(v.c));
+  const sh=allShorts().filter(v=>S.subs.includes(v.c));
+  let h='<div class="page" style="padding-bottom:0"><h1>Subscriptions</h1><p class="page-sub">Latest from channels you subscribe to in this clone.</p></div>';
+  if(!S.subs.length){
+    h+='<div class="page" style="padding-top:0">'+emptyState('🔔','Channels you subscribe to will show up here','Subscribe to a channel and its videos will fill this feed. Start with a few popular ones:')+'</div>';
+    h+='<div class="grid">'+suggestedChannels().map(c=>{
+      const v=allVideos().find(x=>x.c===c);
+      return '<div style="text-align:center;padding:22px 10px;background:var(--surface);border-radius:16px">'+avatar(c,72)
+        +'<div style="font-weight:500;margin:12px 0 4px">'+esc(c)+'</div><div style="color:var(--text2);font-size:13px;margin-bottom:14px">'+esc(v?v.cat:'')+'</div>'+subBtn(c)+'</div>';
+    }).join('')+'</div>';
+    return h;
+  }
+  if(sh.length)h+=shortsShelf('Shorts from your subscriptions');
+  if(vids.length)h+='<div class="grid">'+vids.map(videoCard).join('')+'</div>';
+  else h+='<div class="page">'+emptyState('📺','No videos yet','Your subscribed channels have no long videos in the catalog.')+'</div>';
+  return h;
+}
+function playlistCard(pl){
+  const first=pl.videos.map(findVideo).filter(Boolean)[0];
+  return '<article class="card" data-act="playlist-open" data-param="'+pl.id+'">'
+    +'<div class="thumb playlist-cover">'+(first?'<img loading="lazy" src="'+thumb(first)+'" onerror="thumbFallback(this,\''+first.id+'\')" alt="">':'<div style="width:100%;height:100%;display:grid;place-items:center;font-size:40px">🎵</div>')
+    +'<div class="playlist-count">'+icon('playlist')+'<span>'+pl.videos.length+' video'+(pl.videos.length===1?'':'s')+'</span></div></div>'
+    +'<div class="card-meta"><div><div class="card-title">'+esc(pl.name)+'</div><div class="card-sub">Playlist · by you</div></div></div></article>';
+}
+function viewLibrary(section){
+  if(section==='you'){
+    const hist=S.history.map(findVideo).filter(Boolean).slice(0,4);
+    let h='<div class="page"><div style="display:flex;gap:20px;align-items:center;margin-bottom:8px"><span class="avatar-btn" style="width:88px;height:88px;font-size:38px;margin:0">U</span>'
+      +'<div><h1>UM4R F4ROOQ</h1><p class="page-sub" style="margin:4px 0 0">Your library in this clone — stored only in your browser.</p></div></div></div>';
+    h+='<div class="section-head"><h2>History</h2><button class="btn" data-act="nav" data-view="library" data-param="history">View all</button></div>';
+    h+=hist.length?'<div class="grid">'+hist.map(videoCard).join('')+'</div>':'<div class="page" style="padding-top:0"><p style="color:var(--text2)">Videos you watch will show up here.</p></div>';
+    h+='<div class="section-head"><h2>Playlists</h2><button class="btn" data-act="nav" data-view="library" data-param="playlists">View all</button></div>';
+    h+=S.playlists.length?'<div class="grid">'+S.playlists.slice(0,4).map(playlistCard).join('')+'</div>':'<div class="page" style="padding-top:0"><p style="color:var(--text2)">No playlists yet — use Save on any video.</p></div>';
+    h+='<div class="section-head"><h2>Watch Later</h2><button class="btn" data-act="nav" data-view="library" data-param="watchlater">View all</button></div>';
+    const wl=S.watchLater.map(findVideo).filter(Boolean).slice(0,4);
+    h+=wl.length?'<div class="grid">'+wl.map(videoCard).join('')+'</div>':'<div class="page" style="padding-top:0"><p style="color:var(--text2)">Nothing saved for later yet.</p></div>';
+    h+='<div class="section-head"><h2>Liked videos</h2><button class="btn" data-act="nav" data-view="library" data-param="liked">View all</button></div>';
+    const liked=Object.keys(S.likes).filter(id=>S.likes[id]===1).map(findVideo).filter(Boolean).slice(0,4);
+    h+=liked.length?'<div class="grid">'+liked.map(videoCard).join('')+'</div>':'<div class="page" style="padding-top:0"><p style="color:var(--text2)">Videos you like will show up here.</p></div>';
+    return h;
+  }
+  const conf={
+    history:{t:'Watch history',e:'🕘',empty:'Videos you watch will show up here.'},
+    watchlater:{t:'Watch Later',e:'🕐',empty:'Save videos with the Save button and they will wait for you here.'},
+    liked:{t:'Liked videos',e:'👍',empty:'Videos you like will show up here.'},
+    yourvideos:{t:'Your videos',e:'🎬',empty:'Videos you add with Create will live here.'}
+  };
+  if(section==='playlists'){
+    let h='<div class="page" style="padding-bottom:0"><h1>Playlists</h1><p class="page-sub">Playlists you created in this clone.</p>'
+      +'<button class="btn primary" data-act="new-playlist">'+icon('plus')+'New playlist</button></div>';
+    h+=S.playlists.length?'<div class="grid" style="padding-top:24px">'+S.playlists.map(playlistCard).join('')+'</div>'
+      :'<div class="page">'+emptyState('🎵','No playlists yet','Create one here, or use Save on any video.')+'</div>';
+    return h;
+  }
+  const c=conf[section]||conf.history;
+  let ids=[];
+  if(section==='history')ids=S.history;
+  else if(section==='watchlater')ids=S.watchLater;
+  else if(section==='liked')ids=Object.keys(S.likes).filter(id=>S.likes[id]===1);
+  else if(section==='yourvideos')ids=S.userVideos.map(v=>v.id);
+  const vids=ids.map(findVideo).filter(Boolean);
+  let h='<div class="page"><h1>'+c.t+'</h1><p class="page-sub">'+vids.length+' video'+(vids.length===1?'':'s')+'</p>';
+  if(section==='history'&&vids.length)h+='<button class="btn" data-act="clear-history" style="margin-bottom:22px">'+icon('trash')+'Clear all watch history</button>';
+  if(section==='yourvideos')h+='<button class="btn primary" data-act="create-open" style="margin-bottom:22px">'+icon('plus')+'Add a video</button>';
+  if(!vids.length)return h+emptyState(c.e,'Nothing here yet',c.empty)+'</div>';
+  const removeAct=section==='history'?'history-remove':section==='watchlater'?'watchlater-remove':section==='yourvideos'?'yourvideo-remove':null;
+  h+='<div class="list-rows">'+vids.map(v=>rowCard(v,removeAct?{remove:removeAct}:{})).join('')+'</div></div>';
+  return h;
+}
+function viewPlaylist(id){
+  const pl=S.playlists.find(p=>p.id===id);
+  if(!pl)return emptyState('🎵','Playlist not found','It may have been deleted.','<button class="btn primary" data-act="nav" data-view="library" data-param="playlists">Your playlists</button>');
+  const vids=pl.videos.map(findVideo).filter(Boolean);
+  const first=vids[0];
+  let h='<div class="page"><div style="display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:28px" class="playlist-head">'
+    +'<div style="background:linear-gradient(160deg,#3a3a3a,#171717);border-radius:18px;padding:22px;color:#fff">'
+    +(first?'<img src="'+thumb(first)+'" onerror="thumbFallback(this,\''+first.id+'\')" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:18px" alt="">':'')
+    +'<h1 style="color:#fff">'+esc(pl.name)+'</h1><p style="color:#ccc;font-size:14px;margin:8px 0 20px">'+vids.length+' video'+(vids.length===1?'':'s')+' · Playlist by you</p>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap">'
+    +(first?'<button class="btn primary" data-act="play-all" data-param="'+pl.id+'">'+icon('play')+'Play all</button>':'')
+    +'<button class="btn" data-act="playlist-delete" data-param="'+pl.id+'">'+icon('trash')+'Delete</button></div></div>'
+    +'<div>'+(vids.length?'<div class="list-rows">'+vids.map(v=>rowCard(v,{remove:'playlist-remove',extra:'data-playlist="'+pl.id+'"'})).join('')+'</div>'
+      :emptyState('🎵','No videos yet','Use Save on any video to add it to this playlist.'))+'</div>'
+    +'</div></div>';
+  return h;
+}
+function viewSearch(q){
+  const needle=q.trim().toLowerCase();
+  const vids=allVideos().filter(v=>!v.short&&(v.t+' '+v.c+' '+v.cat).toLowerCase().includes(needle));
+  const sh=allShorts().filter(v=>(v.t+' '+v.c).toLowerCase().includes(needle));
+  let h='<div class="page" style="max-width:1100px"><h1 style="font-size:22px">Results for “'+esc(q)+'”</h1>'
+    +'<p class="page-sub">'+(vids.length+sh.length)+' result'+(vids.length+sh.length===1?'':'s')+' in this clone’s catalog</p>';
+  if(!vids.length&&!sh.length){
+    h+=emptyState('🔍','No results found','Try different keywords, or add this exact video to the clone with Create.','<button class="btn primary" data-act="create-open">Add a video by link</button>');
+    return h+'</div>';
+  }
+  if(sh.length)h+='<div class="shorts-shelf" style="padding:0 0 22px">'+sh.map(shortCard).join('')+'</div>';
+  h+='<div class="list-rows">'+vids.map(v=>rowCard(v)).join('')+'</div></div>';
+  return h;
+}
+
+/* ================= Router ================= */
+function addHistory(id){
+  S.history=[id].concat(S.history.filter(x=>x!==id)).slice(0,100);save();
+}
+function show(view,param,opts){
+  opts=opts||{};
+  if(view!=='watch')queue=null;
+  route={view:view,param:param};
+  document.body.classList.remove('drawer','theater');
+  closePanel();hideSuggest();
+  let html='';
+  if(view==='home')html=viewHome(param||'All');
+  else if(view==='watch'){html=viewWatch(param);if(findVideo(param))addHistory(param);if(miniId===param)closeMini();}
+  else if(view==='shorts')html=viewShorts(param);
+  else if(view==='channel')html=viewChannel(param);
+  else if(view==='subs')html=viewSubs();
+  else if(view==='library')html=viewLibrary(param||'you');
+  else if(view==='playlist')html=viewPlaylist(param);
+  else if(view==='search')html=viewSearch(param||'');
+  $('#app').innerHTML=html;
+  renderSidebar();renderBottomNav();updateBadge();
+  if(!opts.keepScroll)window.scrollTo(0,0);
+  if(view==='shorts')initShorts();
+  const v=findVideo(param);
+  document.title=view==='watch'&&v?v.t+' - YouTube Clone':'YouTube Clone — by UM4R F4ROOQ';
+}
+function rerender(){show(route.view,route.param,{keepScroll:true});}
+
+/* ================= Panels & modals ================= */
+function closePanel(){$('#panel-root').innerHTML='';}
+function openPanel(html){$('#panel-root').innerHTML='<div class="panel">'+html+'</div>';}
+function openModal(html){$('#modal-root').innerHTML='<div class="overlay" data-act="overlay"><div class="modal">'+html+'</div></div>';}
+function closeModal(){$('#modal-root').innerHTML='';}
+function modalHead(title){return '<h2>'+title+'<button class="icon-btn" data-act="modal-close" aria-label="Close">'+icon('x')+'</button></h2>';}
+
+function bellPanel(){
+  const list=notifications();
+  let h='<h3>Notifications'+(list.length&&!S.notifRead?'<button data-act="notif-read">Mark all read</button>':'')+'</h3>';
+  if(!S.subs.length)h+='<div style="padding:26px 20px;color:var(--text2);font-size:14px;line-height:1.6">Subscribe to channels and their newest videos in this clone will appear here.<br><br><button class="btn primary" data-act="nav" data-view="subs" data-param="">Find channels</button></div>';
+  else if(!list.length)h+='<div style="padding:26px 20px;color:var(--text2);font-size:14px">No notifications right now.</div>';
+  else h+=list.map(n=>'<button class="notif-item" data-act="open-video" data-param="'+n.v.id+'">'+avatar(n.v.c,40)
+    +'<p>'+n.text+'<br><span>'+esc(n.v.cat)+'</span></p>'
+    +'<img src="https://i.ytimg.com/vi/'+n.v.id+'/mqdefault.jpg" alt=""></button>').join('');
+  openPanel(h);
+}
+function avatarPanel(){
+  const dark=document.documentElement.dataset.theme==='dark';
+  openPanel('<div class="panel-head"><span class="avatar-btn">U</span><div><div style="font-weight:500;font-size:16px">UM4R F4ROOQ</div><div style="color:var(--text2);font-size:13px">Your clone library</div></div></div>'
+    +'<button class="menu-item" data-act="nav" data-view="library" data-param="you">'+icon('user')+'Your library</button>'
+    +'<button class="menu-item" data-act="create-open">'+icon('plus')+'Add a video</button>'
+    +'<button class="menu-item" data-act="theme">'+icon(dark?'sun':'moon')+'Appearance: '+(dark?'Dark':'Light')+'</button>'
+    +'<button class="menu-item" data-act="about">'+icon('info')+'About this clone</button>'
+    +'<button class="menu-item" data-act="clear-data">'+icon('trash')+'Clear all clone data</button>');
+}
+function createModal(){
+  openModal(modalHead('Add a video')
+    +'<p class="modal-sub">Paste any YouTube video or Shorts link. It is checked with YouTube, then added to your library and the home feed.</p>'
+    +'<div class="form-error" id="create-error"></div>'
+    +'<form id="create-form"><div class="field"><label for="create-url">YouTube link</label>'
+    +'<input id="create-url" type="url" placeholder="https://www.youtube.com/watch?v=…" required></div>'
+    +'<div class="field"><label for="create-cat">Category</label><select id="create-cat">'
+    +CATEGORIES.slice(1).map(c=>'<option>'+esc(c)+'</option>').join('')+'</select></div>'
+    +'<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">Cancel</button>'
+    +'<button type="submit" class="btn primary" id="create-submit">Add video</button></div></form>');
+  setTimeout(()=>{const i=$('#create-url');if(i)i.focus();},50);
+}
+function parseYouTubeId(url){
+  url=(url||'').trim();
+  if(/^[A-Za-z0-9_-]{11}$/.test(url))return{id:url,short:false};
+  const m=url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  if(!m)return null;
+  return{id:m[1],short:/\/shorts\//.test(url)};
+}
+async function submitCreate(e){
+  e.preventDefault();
+  const err=$('#create-error'),btn=$('#create-submit');
+  const parsed=parseYouTubeId($('#create-url').value);
+  const cat=$('#create-cat').value;
+  err.style.display='none';
+  if(!parsed){err.textContent='That does not look like a YouTube link. Paste a watch, Shorts or youtu.be link and try again.';err.style.display='block';return;}
+  if(findVideo(parsed.id)){err.textContent='That video is already in the clone catalog.';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Checking with YouTube…';
+  try{
+    const res=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent('https://www.youtube.com/watch?v='+parsed.id)+'&format=json');
+    if(!res.ok)throw new Error('not-ok');
+    const data=await res.json();
+    if(!data.title)throw new Error('no-title');
+    const entry={id:parsed.id,t:data.title,c:(data.author_name||'YouTube').trim(),cat:parsed.short?'Shorts':cat,mine:1};
+    if(parsed.short)entry.short=1;
+    if(cat==='Live'&&!parsed.short)entry.live=1;
+    S.userVideos.unshift(entry);save();closeModal();
+    toast(parsed.short?'Short added to your library':'Video added to your library');
+    if(parsed.short)show('shorts',entry.id);else show('watch',entry.id);
+  }catch(ex){
+    btn.disabled=false;btn.textContent='Add video';
+    err.textContent='YouTube could not verify that video. It may be private, removed, or embedding may be disabled. Check the link and try another one.';
+    err.style.display='block';
+  }
+}
+function saveModal(id){
+  const v=findVideo(id);if(!v)return;
+  const wl=S.watchLater.includes(id);
+  let h=modalHead('Save to…')+'<p class="modal-sub">'+esc(v.t)+'</p>';
+  h+='<button class="save-row" data-act="save-watchlater" data-param="'+id+'"><span class="checkbox '+(wl?'on':'')+'">'+icon('check')+'</span>Watch Later</button>';
+  h+=S.playlists.map(pl=>{const on=pl.videos.includes(id);
+    return '<button class="save-row" data-act="save-playlist" data-param="'+id+'" data-playlist="'+pl.id+'"><span class="checkbox '+(on?'on':'')+'">'+icon('check')+'</span>'+esc(pl.name)+'<span style="color:var(--text2);font-size:13px;margin-left:auto">'+pl.videos.length+'</span></button>';}).join('');
+  h+='<form id="save-new-form" style="margin-top:16px"><div class="field"><label for="save-new-name">New playlist</label>'
+    +'<input id="save-new-name" type="text" placeholder="Playlist name" maxlength="60" required></div>'
+    +'<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">Done</button>'
+    +'<button type="submit" class="btn primary">Create &amp; save</button></div></form>';
+  openModal(h);
+}
+function shareModal(id){
+  const v=findVideo(id);if(!v)return;
+  const url=v.short?'https://www.youtube.com/shorts/'+id:'https://youtu.be/'+id;
+  const text=encodeURIComponent(v.t);
+  openModal(modalHead('Share')
+    +'<div class="share-grid">'
+    +'<a class="share-opt" target="_blank" rel="noopener" href="https://wa.me/?text='+text+'%20'+encodeURIComponent(url)+'"><span class="circle" style="background:#25d366">W</span>WhatsApp</a>'
+    +'<a class="share-opt" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+text+'&url='+encodeURIComponent(url)+'"><span class="circle" style="background:#000;border:1px solid var(--border)">𝕏</span>X</a>'
+    +'<a class="share-opt" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'"><span class="circle" style="background:#1877f2">f</span>Facebook</a>'
+    +'<button class="share-opt" data-act="copy-link" data-param="'+esc(url)+'"><span class="circle" style="background:var(--surface2);color:var(--text)">'+icon('share')+'</span>Copy</button>'
+    +'</div><div class="copy-row"><input id="share-url" readonly value="'+esc(url)+'">'
+    +'<button class="btn primary" data-act="copy-link" data-param="'+esc(url)+'">Copy</button></div>');
+}
+function aboutModal(){
+  openModal(modalHead('About this clone')
+    +'<p class="modal-sub">A faithful YouTube clone experience — home feed, Shorts, watch page, channels, subscriptions, playlists, comments and search — built with plain HTML, CSS and JavaScript.</p>'
+    +'<p class="modal-sub">Designed &amp; built by <b style="color:var(--red2)">UM4R F4ROOQ</b>, web developer from Peshawar, Pakistan.<br>'
+    +'<a href="https://umarfarooq-one.vercel.app/" target="_blank" rel="noopener" style="color:var(--blue)">View my portfolio</a></p>'
+    +'<p class="modal-sub">Unofficial project built for learning &amp; portfolio. Not affiliated with YouTube or Google. All videos play through the official YouTube embed player and belong to their creators. Your likes, comments, playlists and history are stored only in your browser.</p>'
+    +'<div class="modal-actions"><button class="btn primary" data-act="modal-close">Got it</button></div>');
+}
+function newPlaylistModal(){
+  openModal(modalHead('New playlist')
+    +'<form id="new-playlist-form"><div class="field"><label for="np-name">Playlist name</label>'
+    +'<input id="np-name" type="text" placeholder="My playlist" maxlength="60" required></div>'
+    +'<div class="modal-actions"><button type="button" class="btn" data-act="modal-close">Cancel</button>'
+    +'<button type="submit" class="btn primary">Create</button></div></form>');
+  setTimeout(()=>{const i=$('#np-name');if(i)i.focus();},50);
+}
+function shortsCommentsModal(id){
+  const v=findVideo(id);
+  openModal(modalHead('Comments')+'<p class="modal-sub">'+esc(v?v.t:'')+'</p>'+commentsHTML(id));
+}
+function confirmModal(title,text,act,param){
+  openModal(modalHead(title)+'<p class="modal-sub">'+text+'</p>'
+    +'<div class="modal-actions"><button class="btn" data-act="modal-close">Cancel</button>'
+    +'<button class="btn red" data-act="'+act+'" data-param="'+esc(param||'')+'">Yes, do it</button></div>');
+}
+
+/* ================= Miniplayer ================= */
+function openMini(id){
+  const v=findVideo(id);if(!v)return;
+  miniId=id;
+  $('#mini').innerHTML='<div class="mini-player"><iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1&rel=0" title="'+esc(v.t)+'" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'
+    +'<div class="mini-bar"><span class="mini-title">'+esc(v.t)+'</span>'
+    +'<button class="icon-btn" data-act="mini-expand" aria-label="Expand miniplayer">'+icon('expand')+'</button>'
+    +'<button class="icon-btn" data-act="mini-close" aria-label="Close miniplayer">'+icon('x')+'</button></div>';
+  $('#mini').classList.add('show');
+}
+function closeMini(){miniId=null;$('#mini').classList.remove('show');$('#mini').innerHTML='';}
+
+/* ================= Actions ================= */
+function toggleLike(id,val){
+  if(S.likes[id]===val)delete S.likes[id];else S.likes[id]=val;
+  save();
+  document.querySelectorAll('[data-act="like"][data-param="'+id+'"],[data-act="dislike"][data-param="'+id+'"]').forEach(b=>{
+    const isLike=b.dataset.act==='like';
+    b.classList.toggle('on',S.likes[id]===(isLike?1:-1));
+  });
+  if(route.view==='library'&&route.param==='liked')rerender();
+}
+document.addEventListener('click',e=>{
+  const stopEl=e.target.closest('[data-stop]');
+  if(stopEl)return;
+  const el=e.target.closest('[data-act]');
+  if(!e.target.closest('.panel')&&!(el&&['bell','avatar-menu'].includes(el.dataset.act)))closePanel();
+  if(!e.target.closest('.search-box'))hideSuggest();
+  if(!el)return;
+  const act=el.dataset.act,param=el.dataset.param;
+  switch(act){
+    case 'nav':show(el.dataset.view,param);break;
+    case 'chip':show('home',param);break;
+    case 'channel':e.stopPropagation();show('channel',param);break;
+    case 'open-video':show('watch',param);break;
+    case 'open-short':show('shorts',param);break;
+    case 'short-play':{const slide=el.closest('.short-slide');if(slide)activateShort(slide);break;}
+    case 'subscribe':{
+      e.stopPropagation();
+      if(isSub(param)){S.subs=S.subs.filter(c=>c!==param);toast('Unsubscribed from '+param);}
+      else{S.subs.push(param);S.notifRead=false;toast('Subscribed to '+param);}
+      save();refreshSubButtons();
+      if(route.view==='subs')rerender();
+      break;}
+    case 'like':toggleLike(param,1);break;
+    case 'dislike':toggleLike(param,-1);break;
+    case 'share':shareModal(param);break;
+    case 'save':saveModal(param);break;
+    case 'save-watchlater':{
+      if(S.watchLater.includes(param)){S.watchLater=S.watchLater.filter(x=>x!==param);toast('Removed from Watch Later');}
+      else{S.watchLater.unshift(param);toast('Saved to Watch Later');}
+      save();saveModal(param);document.querySelectorAll('[data-act="save"][data-param="'+param+'"]').forEach(b=>{b.classList.toggle('on',S.watchLater.includes(param));if(b.classList.contains('pill-btn'))b.innerHTML=b.innerHTML.replace(/Saved|Save/,S.watchLater.includes(param)?'Saved':'Save');});if(route.view==='library')rerender();break;}
+    case 'save-playlist':{
+      const pl=S.playlists.find(p=>p.id===el.dataset.playlist);if(!pl)break;
+      if(pl.videos.includes(param)){pl.videos=pl.videos.filter(x=>x!==param);toast('Removed from '+pl.name);}
+      else{pl.videos.push(param);toast('Saved to '+pl.name);}
+      save();saveModal(param);break;}
+    case 'copy-link':{
+      const done=()=>toast('Link copied to clipboard');
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(param).then(done).catch(()=>{const i=$('#share-url');if(i){i.select();document.execCommand('copy');}done();});
+      else{const i=$('#share-url');if(i){i.select();document.execCommand('copy');}done();}
+      break;}
+    case 'theater':document.body.classList.toggle('theater');toast(document.body.classList.contains('theater')?'Theater mode on':'Theater mode off');break;
+    case 'mini':openMini(param);show('home','All');toast('Playing in miniplayer');break;
+    case 'mini-close':closeMini();break;
+    case 'mini-expand':{const id=miniId;closeMini();if(id)show('watch',id);break;}
+    case 'desc-toggle':{
+      if(e.target.closest('a'))return;
+      const more=el.querySelector('.desc-more'),label=el.querySelector('.desc-toggle-label');
+      const open=more.hidden;more.hidden=!open;label.textContent=open?'Show less':'…more';break;}
+    case 'bell':bellPanel();break;
+    case 'avatar-menu':avatarPanel();break;
+    case 'notif-read':S.notifRead=true;save();updateBadge();bellPanel();break;
+    case 'theme':{
+      const next=document.documentElement.dataset.theme==='dark'?'light':'dark';
+      document.documentElement.dataset.theme=next;S.theme=next;save();closePanel();
+      toast(next==='dark'?'Dark appearance on':'Light appearance on');break;}
+    case 'about':closePanel();aboutModal();break;
+    case 'clear-data':closePanel();confirmModal('Clear all clone data?','This removes your subscriptions, likes, comments, playlists, history and added videos from this browser. This cannot be undone.','clear-data-confirm','');break;
+    case 'clear-data-confirm':{
+      const theme=S.theme;
+      S={subs:[],likes:{},watchLater:[],playlists:[],history:[],comments:{},userVideos:[],theme:theme,notifRead:false,searchHistory:[]};
+      save();closeModal();closeMini();show('home','All');toast('All clone data cleared');break;}
+    case 'create-open':closePanel();createModal();break;
+    case 'new-playlist':newPlaylistModal();break;
+    case 'modal-close':closeModal();break;
+    case 'overlay':if(e.target===el)closeModal();break;
+    case 'close-drawer':document.body.classList.remove('drawer');break;
+    case 'mobile-search':document.body.classList.add('searching');setTimeout(()=>$('#search-input').focus(),30);break;
+    case 'mic':voiceSearch();break;
+    case 'playlist-open':show('playlist',param);break;
+    case 'play-all':{
+      const pl=S.playlists.find(p=>p.id===param);
+      if(pl&&pl.videos.length){queue=pl.videos.slice();show('watch',pl.videos[0]);queue=pl.videos.slice();}
+      break;}
+    case 'playlist-delete':confirmModal('Delete playlist?','This playlist and its order will be removed. The videos themselves stay in the catalog.','playlist-delete-confirm',param);break;
+    case 'playlist-delete-confirm':S.playlists=S.playlists.filter(p=>p.id!==param);save();closeModal();show('library','playlists');toast('Playlist deleted');break;
+    case 'playlist-remove':{
+      e.stopPropagation();
+      const pl=S.playlists.find(p=>p.id===el.dataset.playlist);
+      if(pl){pl.videos=pl.videos.filter(x=>x!==param);save();rerender();toast('Removed from playlist');}
+      break;}
+    case 'history-remove':e.stopPropagation();S.history=S.history.filter(x=>x!==param);save();rerender();break;
+    case 'watchlater-remove':e.stopPropagation();S.watchLater=S.watchLater.filter(x=>x!==param);save();rerender();toast('Removed from Watch Later');break;
+    case 'yourvideo-remove':e.stopPropagation();S.userVideos=S.userVideos.filter(v=>v.id!==param);save();rerender();toast('Video removed from your library');break;
+    case 'clear-history':confirmModal('Clear watch history?','All videos will be removed from your watch history in this clone.','clear-history-confirm','');break;
+    case 'clear-history-confirm':S.history=[];save();closeModal();rerender();toast('Watch history cleared');break;
+    case 'comment-cancel':{const f=el.closest('form');if(f){f.reset();f.classList.remove('focused');}break;}
+    case 'comment-delete':{
+      const list=S.comments[param]||[];list.splice(Number(el.dataset.idx),1);
+      if(!list.length)delete S.comments[param];else S.comments[param]=list;
+      save();
+      if($('#modal-root').innerHTML)shortsCommentsModal(param);else{const c=document.querySelector('.comments');if(c)c.outerHTML=commentsHTML(param);}
+      toast('Comment deleted');break;}
+    case 'short-comments':shortsCommentsModal(param);break;
+  }
+});
+$('#menu-btn').addEventListener('click',()=>{
+  if(window.innerWidth<=860)document.body.classList.toggle('drawer');
+  else document.body.classList.toggle('mini');
+});
+
+/* ================= Forms ================= */
+document.addEventListener('submit',e=>{
+  const form=e.target;
+  if(form.id==='create-form'){submitCreate(e);return;}
+  if(form.id==='save-new-form'){
+    e.preventDefault();
+    const name=$('#save-new-name').value.trim();if(!name)return;
+    /* find the video being saved from the modal's first save row */
+    const row=document.querySelector('[data-act="save-watchlater"]');
+    const vid=row?row.dataset.param:null;
+    const pl={id:'pl'+Date.now().toString(36),name:name,videos:vid?[vid]:[]};
+    S.playlists.unshift(pl);save();toast('Playlist “'+name+'” created');
+    if(vid)saveModal(vid);else closeModal();
+    return;
+  }
+  if(form.id==='new-playlist-form'){
+    e.preventDefault();
+    const name=$('#np-name').value.trim();if(!name)return;
+    S.playlists.unshift({id:'pl'+Date.now().toString(36),name:name,videos:[]});
+    save();closeModal();show('library','playlists');toast('Playlist “'+name+'” created');
+    return;
+  }
+  if(form.hasAttribute('data-comment-form')){
+    e.preventDefault();
+    const id=form.getAttribute('data-comment-form');
+    const input=form.querySelector('input[name="text"]');
+    const text=input.value.trim();if(!text)return;
+    if(!S.comments[id])S.comments[id]=[];
+    S.comments[id].push({text:text,ts:Date.now()});save();
+    if($('#modal-root').innerHTML)shortsCommentsModal(id);else{const c=document.querySelector('.comments');if(c)c.outerHTML=commentsHTML(id);}
+    toast('Comment posted');
+    return;
+  }
+});
+document.addEventListener('focusin',e=>{
+  if(e.target.matches('.comment-form input'))e.target.closest('.comment-form').classList.add('focused');
+});
+
+/* ================= Search & voice ================= */
+const searchInput=$('#search-input'),suggestBox=$('#suggest');
+function hideSuggest(){suggestBox.hidden=true;}
+function showSuggest(){
+  const q=searchInput.value.trim().toLowerCase();
+  let items=[];
+  if(!q)items=S.searchHistory.slice(0,6).map(t=>({t:t,hist:true}));
+  else{
+    const seen={};
+    allVideos().concat(SHORTS).forEach(v=>{
+      if(items.length>=8)return;
+      if(v.t.toLowerCase().includes(q)&&!seen[v.t]){seen[v.t]=1;items.push({t:v.t});}
+      else if(v.c.toLowerCase().includes(q)&&!seen[v.c]){seen[v.c]=1;items.push({t:v.c});}
+    });
+  }
+  if(!items.length){hideSuggest();return;}
+  suggestBox.innerHTML=items.map(i=>'<button type="button" data-suggest="'+esc(i.t)+'">'+icon(i.hist?'history':'search')+'<span>'+esc(i.t)+'</span></button>').join('');
+  suggestBox.hidden=false;
+}
+searchInput.addEventListener('input',showSuggest);
+searchInput.addEventListener('focus',showSuggest);
+suggestBox.addEventListener('click',e=>{
+  const b=e.target.closest('[data-suggest]');if(!b)return;
+  searchInput.value=b.dataset.suggest;doSearch(b.dataset.suggest);
+});
+function doSearch(q){
+  q=(q||'').trim();if(!q)return;
+  S.searchHistory=[q].concat(S.searchHistory.filter(x=>x.toLowerCase()!==q.toLowerCase())).slice(0,10);save();
+  hideSuggest();document.body.classList.remove('searching');
+  show('search',q);
+}
+$('#search-form').addEventListener('submit',e=>{e.preventDefault();doSearch(searchInput.value);});
+function voiceSearch(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Voice search is not supported in this browser — type your search instead.');return;}
+  const rec=new SR();rec.lang='en-US';rec.interimResults=false;
+  const btn=$('#mic-btn');btn.classList.add('listening');toast('Listening… speak now');
+  rec.onresult=e=>{const text=e.results[0][0].transcript;searchInput.value=text;doSearch(text);};
+  rec.onerror=()=>toast('Voice search did not catch that — please try again.');
+  rec.onend=()=>btn.classList.remove('listening');
+  try{rec.start();}catch(ex){btn.classList.remove('listening');}
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closePanel();hideSuggest();document.body.classList.remove('drawer','searching');}
+  if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();searchInput.focus();}
+});
+
+/* ================= Init ================= */
+show('home','All');
+</script>
+</body>
+</html>
