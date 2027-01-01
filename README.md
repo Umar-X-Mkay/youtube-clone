@@ -2,7 +2,7 @@
 
 A faithful, fully working YouTube clone experience built with plain **HTML, CSS and JavaScript** — no frameworks, no build step.
 
-**Live demo:** <!-- LIVE_URL --> _coming soon — the live URL will be added here after deployment._
+**Live demo:** https://youtube-clone-nine-swart.vercel.app
 
 ## Features
 
