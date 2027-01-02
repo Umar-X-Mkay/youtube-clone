@@ -1,4 +1,9 @@
-# YouTube Clone
+# YouTube Clone — by UM4R F4ROOQ
+
+
+[![Live demo](https://img.shields.io/badge/Live%20demo-Open-red?style=flat-square)](https://youtube-clone-nine-swart.vercel.app) [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML) [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+
+> Day 01 / 2027 build-in-public project — built, published and posted in one day.
 
 A faithful, fully working YouTube clone experience built with plain **HTML, CSS and JavaScript** — no frameworks, no build step.
 
@@ -17,6 +22,7 @@ A faithful, fully working YouTube clone experience built with plain **HTML, CSS 
 - **Dark / light appearance** toggle
 - **Mobile layout** with bottom navigation and no horizontal overflow
 - A catalog of 100+ real, playable videos and Shorts; every video ID was verified against YouTube's oEmbed endpoint before inclusion, and no view counts, durations or subscriber numbers are fabricated
+
 
 ## Tech
 
